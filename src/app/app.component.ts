@@ -8,7 +8,7 @@ import { TabItem } from '../../../../shared-components/tibia-tabs/tibia-tabs.com
 })
 export class AppComponent {
 	tabs: TabItem[] = [
-		{ label: 'Lista de Tasks', route: './', icon: '📝', exact: true },
-		{ label: 'Session Analyser', route: './session-analyser', icon: '📊' },
+		{ label: 'Lista de Tasks', route: './', icon: '', exact: true },
+		{ label: 'Session Analyser', route: './session-analyser', icon: '' },
 	];
 }

@@ -1,12 +1,22 @@
-<div class="session-Analyser-container">
+<div class="session-analyser-container">
 	<h2>Hunt Session Analyser</h2>
 
 	<!-- Session Parser Component -->
 	<app-session-parser
 		[showSessionSummary]="false"
+		[isProcessing]="isAnalyzing"
 		(sessionParsed)="onSessionParsed($event)"
 		(sessionCleared)="onSessionCleared()"
 	></app-session-parser>
+
+	<!-- Loading Spinner -->
+	<div
+		*ngIf="isAnalyzing"
+		class="loading-container"
+	>
+		<mat-spinner diameter="60"></mat-spinner>
+		<p class="loading-text">Analisando sua sessão...</p>
+	</div>
 
 	<!-- Error Message -->
 	<mat-card
@@ -70,21 +80,67 @@
 			</mat-card-content>
 		</mat-card>
 
+		<!-- Non-Task Items Section -->
+		<mat-card
+			class="tasks-card"
+			*ngIf="
+				analysisResult.nonTaskItems &&
+				analysisResult.nonTaskItems.length > 0
+			"
+		>
+			<mat-card-header class="centered-header">
+				<mat-card-title>
+					Outros Itens Dropados ({{
+						analysisResult.nonTaskItems.length
+					}})
+				</mat-card-title>
+				<mat-card-subtitle>
+					Itens que você looteou mas não fazem parte de weekly tasks
+				</mat-card-subtitle>
+			</mat-card-header>
+			<mat-card-content>
+				<div class="looted-items-grid">
+					<div
+						*ngFor="let item of analysisResult.nonTaskItems"
+						class="looted-item-card non-task-item"
+					>
+						<img
+							*ngIf="item.imageUrl"
+							[src]="apiBaseUrl + item.imageUrl"
+							[alt]="item.itemName"
+							class="item-image"
+						/>
+						<div
+							*ngIf="!item.imageUrl"
+							class="item-placeholder"
+						>
+							<mat-icon>inventory_2</mat-icon>
+						</div>
+						<div class="item-info">
+							<strong>{{ item.itemName }}</strong>
+						</div>
+					</div>
+				</div>
+			</mat-card-content>
+		</mat-card>
+
 		<!-- No Items Found -->
 		<mat-card
 			*ngIf="
-				!analysisResult.lootedTaskItems ||
-				analysisResult.lootedTaskItems.length === 0
+				(!analysisResult.lootedTaskItems ||
+					analysisResult.lootedTaskItems.length === 0) &&
+				(!analysisResult.nonTaskItems ||
+					analysisResult.nonTaskItems.length === 0)
 			"
 			class="no-tasks-card"
 		>
 			<mat-card-content>
 				<div class="no-tasks-message">
 					<mat-icon>info</mat-icon>
-					<p>Nenhum item valioso encontrado no seu loot.</p>
+					<p>Nenhum item encontrado no seu loot.</p>
 					<p class="hint">
-						Os itens looteados não possuem valor de venda
-						cadastrado.
+						Os itens looteados não foram encontrados no banco de
+						dados.
 					</p>
 				</div>
 			</mat-card-content>

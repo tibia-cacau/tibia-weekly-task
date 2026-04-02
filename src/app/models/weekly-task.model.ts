@@ -30,13 +30,15 @@ export interface TaskItemInfo {
 	price?: number;
 }
 
+export interface NonTaskItemInfo {
+	itemName: string;
+	imageUrl?: string;
+	itemId: number;
+}
+
 export interface SessionAnalyserResponse {
-	itemDeliveryTasks: WeeklyTask[];
-	monsterKillTasks: WeeklyTask[];
-	monsterKillCounts: { [key: string]: number };
-	totalItemTasks: number;
-	totalMonsterTasks: number;
 	lootedTaskItems: TaskItemInfo[];
+	nonTaskItems: NonTaskItemInfo[];
 }
 
 export interface KilledMonster {

@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteBase /weekly-tasks/
+
+# Angular routing - reescrever para index.html (fix F5)
+# Permite que rotas Angular funcionem mesmo após F5
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L]
