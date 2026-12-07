@@ -9,6 +9,29 @@
 		(sessionCleared)="onSessionCleared()"
 	></app-session-parser>
 
+	<mat-card
+		*ngIf="analysisResult"
+		class="split-card"
+	>
+		<mat-card-content>
+			<mat-form-field
+				appearance="outline"
+				class="split-field"
+			>
+				<mat-label>Dividir em</mat-label>
+				<input
+					matInput
+					type="number"
+					min="1"
+					inputmode="numeric"
+					[formControl]="splitCountControl"
+					(blur)="onSplitCountBlur()"
+				/>
+				<span matTextSuffix>pessoas</span>
+			</mat-form-field>
+		</mat-card-content>
+	</mat-card>
+
 	<!-- Loading Spinner -->
 	<div
 		*ngIf="isAnalyzing"
@@ -68,11 +91,18 @@
 						<div class="item-info">
 							<strong>{{ item.itemName }}</strong>
 							<p class="task-name">{{ item.taskName }}</p>
+							<p class="quantity">
+								{{ getItemQuantity(item.itemName) }}x
+							</p>
 							<p
-								class="item-price"
+								class="item-price item-total"
 								*ngIf="item.price"
 							>
 								{{ item.price }} gold
+							</p>
+							<p class="item-price item-per-person">
+								{{ getItemQuantityPerPerson(item.itemName) }}
+								cada
 							</p>
 						</div>
 					</div>
@@ -118,6 +148,13 @@
 						</div>
 						<div class="item-info">
 							<strong>{{ item.itemName }}</strong>
+							<p class="quantity">
+								{{ getItemQuantity(item.itemName) }}x
+							</p>
+							<p class="item-price item-per-person">
+								{{ getItemQuantityPerPerson(item.itemName) }}
+								cada
+							</p>
 						</div>
 					</div>
 				</div>

@@ -14,6 +14,17 @@
 		margin-top: 0;
 	}
 
+	.split-card {
+		margin-bottom: 20px;
+		background: rgba($tibia-gold, 0.12);
+		border: 1px solid rgba($tibia-gold, 0.4);
+
+		.split-field {
+			width: 100%;
+			max-width: 240px;
+		}
+	}
+
 	.loading-container {
 		justify-content: center;
 		align-items: center;
@@ -124,18 +135,22 @@
 
 			.looted-items-grid {
 				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+				grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
 				gap: 10px;
 
 				.looted-item-card {
 					display: flex;
+					flex-direction: column;
 					align-items: center;
-					gap: 8px;
-					padding: 8px;
+					justify-content: flex-start;
+					gap: 10px;
+					padding: 12px 10px;
+					min-height: 168px;
 					background: white;
 					border-radius: 6px;
 					border: 2px solid $success-green;
 					transition: all 0.2s ease;
+					text-align: center;
 
 					&:hover {
 						transform: translateY(-2px);
@@ -143,15 +158,16 @@
 					}
 
 					.item-image {
-						width: 40px;
-						height: 40px;
+						width: 48px;
+						height: 48px;
 						object-fit: contain;
 						border-radius: 4px;
+						flex-shrink: 0;
 					}
 
 					.item-placeholder {
-						width: 40px;
-						height: 40px;
+						width: 48px;
+						height: 48px;
 						display: flex;
 						align-items: center;
 						justify-content: center;
@@ -167,7 +183,11 @@
 					}
 
 					.item-info {
-						flex: 1;
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+						justify-content: flex-start;
+						width: 100%;
 						min-width: 0;
 						overflow: hidden;
 
@@ -181,27 +201,41 @@
 							text-overflow: ellipsis;
 							line-height: 1.3;
 							max-height: calc(1.3em * 2);
+							text-align: center;
+							width: 100%;
 						}
 
 						.quantity {
 							color: $success-green;
-							font-size: 12px;
-							margin: 4px 0;
+							font-size: 11px;
+							margin: 2px 0 0;
+							font-weight: 600;
 						}
 
 						.task-name {
 							color: $gray-medium;
 							font-size: 10px;
-							margin: 2px 0 0 0;
+							margin: 0;
 							font-style: italic;
-							white-space: nowrap;
+							white-space: normal;
 							overflow: hidden;
 							text-overflow: ellipsis;
+							width: 100%;
 						}
 						.item-price {
-							color: $tibia-gold;
-							font-size: 10px;
-							margin: 2px 0 0 0;
+							font-size: 11px;
+							margin: 0;
+
+							&.item-total {
+								color: $tibia-brown-dark;
+								font-weight: 600;
+							}
+
+							&.item-per-person {
+								color: $tibia-green-light;
+								font-weight: 700;
+								letter-spacing: 0.2px;
+							}
 						}
 					}
 
@@ -324,8 +358,12 @@
 }
 
 @media (max-width: 768px) {
-	.session-Analyser-container {
+	.session-analyser-container {
 		padding: 10px;
+
+		.split-card .split-field {
+			max-width: 100%;
+		}
 
 		.results-section .tasks-card .tasks-grid {
 			grid-template-columns: 1fr;
